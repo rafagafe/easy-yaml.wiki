@@ -126,7 +126,7 @@ for(struct eyaml* product = eyaml_child(products); NULL != product; product = ey
 }
 ```
 
-An alternative way to iterate a sequence is to use the 'eyaml_length ()' function to get the number of items and the 'eyaml_index2child ()' function to find an item by its index.
+An alternative way to iterate a sequence is to use the `eyaml_length()` function to get the number of items and the `eyaml_index2child()` function to find an item by its index.
 
 The snippet below is equivalent to the one above.
 

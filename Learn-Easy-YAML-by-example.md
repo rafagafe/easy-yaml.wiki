@@ -51,7 +51,7 @@ All Easy YAML nodes are of one of these types
 * Mapping
 * Scalar
 
-When we successfully parse a YMAL, we get the root node that it is called stream.
+When we successfully parse a YAML, we get the root node that it is called stream.
 The stream node, (the root), is always of type sequence.
 The child nodes of the stream are called documents.
 And they can be of the mapping type or of the sequence type.
@@ -147,5 +147,34 @@ for(int i = 0; i < total; ++i) {
         fprintf(stderr, "Error processing product %d\n", err);
         return 1;
     }
+}
+```
+
+## Get several scalar values from a mapping
+
+In the examples above ([Iterate a sequence](#iterate-a-sequence)) we iterated through a sequence of products.
+And we processed each product by invoking the `process()` function.
+
+In the snippet we see the implementation of the `process()` function. We expect that each product is a mapping. Just print the value of some members of the type scalar.
+
+We can obey all of them at the same time by invoking the `eyaml_names2values()` function. This function returns the number of values found.
+
+```C
+int process(struct eyaml* product) {
+    struct {
+        char const* sku;
+        char const* quantity;
+        char const* description;
+        char const* price;
+    } info;
+    int num = eyaml_names2values(product, &info, "sku", "quantity", "description",  "price", NULL);
+    if (4 != num)
+        return 1;
+    puts("\nProduct:");
+    printf("sku: '%s'\n", info.sku);
+    printf("quantity: '%s'\n", info.quantity);
+    printf("description: '%s'\n", info.description);
+    printf("price: '%s'\n", info.price);
+    return 0;
 }
 ```
